@@ -178,6 +178,12 @@
   .car-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.55);cursor:pointer;}
   .car-dots span.active{background:#fff;}
 
+
+  /* ---------- BACKGROUND GIS ICONS (satellites, drones, pins) ---------- */
+  #about,#field,#projects{position:relative;overflow:hidden;}
+  #about::after,#field::after,#projects::after{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none' stroke='%230f7d8c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(50 60) rotate(-30)'%3E%3Crect x='-8' y='-6' width='16' height='12'/%3E%3Crect x='-34' y='-4' width='22' height='8'/%3E%3Crect x='12' y='-4' width='22' height='8'/%3E%3Cpath d='M-23 -4v8M23 -4v8M0 6v10M-5 18h10'/%3E%3C/g%3E%3Cg transform='translate(240 100)'%3E%3Crect x='-7' y='-4' width='14' height='8' rx='2'/%3E%3Cpath d='M-7 -4l-18 -14M7 -4l18 -14M-7 4l-18 14M7 4l18 14'/%3E%3Ccircle cx='-25' cy='-18' r='8'/%3E%3Ccircle cx='25' cy='-18' r='8'/%3E%3Ccircle cx='-25' cy='18' r='8'/%3E%3Ccircle cx='25' cy='18' r='8'/%3E%3C/g%3E%3Cg transform='translate(110 250)'%3E%3Cpath d='M0 22C-14 6 -14 -4 -14 -8a14 14 0 0 1 28 0c0 4 0 14 -14 30z'/%3E%3Ccircle cx='0' cy='-8' r='5'/%3E%3C/g%3E%3Cg transform='translate(290 280)'%3E%3Ccircle r='14'/%3E%3Ccircle r='3'/%3E%3Cpath d='M0 -22v10M0 12v10M-22 0h10M12 0h10'/%3E%3C/g%3E%3Cpath d='M10 200q60 -40 120 -20M200 330q50 -30 110 -50' stroke-dasharray='3 6'/%3E%3C/svg%3E");background-size:360px 360px;}
+  #about .wrap,#field .wrap{position:relative;z-index:1;}
+
   /* ---------- CONTACT ---------- */
   .contact-sec{background:var(--navy);color:#eaf1f6;position:relative;overflow:hidden;}
   .contact-sec::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--signal),var(--green),var(--amber),var(--coral));}
@@ -214,7 +220,8 @@
 
 <!-- HERO -->
 <header class="hero">
-  <video id="heroVideo" autoplay muted loop playsinline>
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+    <source src="hero-video.mp4" type="video/mp4">
     <source src="https://cdn.pixabay.com/video/2016/03/30/2611-865412751_large.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
@@ -336,15 +343,15 @@
           </div>
         </div>
         <div class="card accent-blue">
-          <div class="thumb embed"><iframe src="https://arcg.is/1PWCHi4" loading="lazy" title="Urban Waste Dumpsites Dashboard"></iframe></div>
+          <div class="thumb embed"><iframe src="https://www.arcgis.com/apps/dashboards/4056abb0595a43aeb6fc495805a539fc" loading="lazy" allowfullscreen title="Urban Waste Dumpsites Dashboard"></iframe></div>
           <div class="card-body">
             <h4><span class="live-dot"></span>Urban Waste Dumpsites Dashboard</h4>
             <p>A GIS dashboard visualising dump-yard locations, nearby facilities, and waste types across Bhilwara city, built to support better waste management and urban planning decisions.</p>
-            <a class="card-link" href="https://arcg.is/1PWCHi4" target="_blank" rel="noopener">View dashboard<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="card-link" href="https://www.arcgis.com/apps/dashboards/4056abb0595a43aeb6fc495805a539fc" target="_blank" rel="noopener">View dashboard<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </div>
         </div>
         <div class="card accent-blue">
-          <div class="thumb embed"><iframe src="https://www.arcgis.com/apps/dashboards/b9347ec434f844518c7d19290219d5a4" loading="lazy" title="Smart Campus Dashboard"></iframe></div>
+          <div class="thumb embed"><iframe src="https://www.arcgis.com/apps/dashboards/b9347ec434f844518c7d19290219d5a4" loading="lazy" allowfullscreen title="Smart Campus Dashboard"></iframe></div>
           <div class="card-body">
             <h4><span class="live-dot"></span>Smart Campus Dashboard</h4>
             <p>An interactive dashboard for BVDU's Dhankawadi campus that layers high-resolution spatial data with building-level attributes, built to support infrastructure management and student navigation.</p>
@@ -352,7 +359,7 @@
           </div>
         </div>
         <div class="card accent-blue">
-          <div class="thumb embed"><iframe src="https://www.arcgis.com/apps/dashboards/df66e81eb4794086a739091a240c3ea1" loading="lazy" title="Campus tree inventory dashboard"></iframe></div>
+          <div class="thumb embed"><iframe src="https://www.arcgis.com/apps/dashboards/df66e81eb4794086a739091a240c3ea1" loading="lazy" allowfullscreen title="Campus tree inventory dashboard"></iframe></div>
           <div class="card-body">
             <h4><span class="live-dot"></span>Campus Tree Inventory Dashboard</h4>
             <p>A capstone spatial dashboard cataloguing trees across the BVDU campus — species, girth, height, and health — collected and mapped in the field.</p>
@@ -539,17 +546,20 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-  // start the background video partway in, and loop from that point
+  // hero video: start partway in, loop, and force autoplay
   const heroVideo = document.getElementById('heroVideo');
-  const START_AT = 0.35; // fraction of the clip to begin at
-  function seekIn(){
+  const START_AT = 0.35;
+  heroVideo.muted = true;
+  function startVideo(){
     if(heroVideo.duration && isFinite(heroVideo.duration)){
       try { heroVideo.currentTime = heroVideo.duration * START_AT; } catch(e){}
     }
+    heroVideo.play().catch(()=>{});
   }
-  heroVideo.addEventListener('loadedmetadata', seekIn);
-  heroVideo.addEventListener('seeked', ()=>heroVideo.play().catch(()=>{}), {once:true});
-  heroVideo.addEventListener('ended', seekIn);
+  heroVideo.addEventListener('loadedmetadata', startVideo, {once:true});
+  heroVideo.addEventListener('ended', startVideo);
+  heroVideo.addEventListener('pause', ()=>{ if(!document.hidden) heroVideo.play().catch(()=>{}); });
+  document.addEventListener('click', ()=>heroVideo.play().catch(()=>{}), {once:true});
 
   document.getElementById('navToggle').addEventListener('click', ()=>{
     document.getElementById('navLinks').classList.toggle('open');
